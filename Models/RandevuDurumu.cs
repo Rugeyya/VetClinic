@@ -1,0 +1,9 @@
+namespace VeterinerSistemi.Models;
+
+public enum RandevuDurumu
+{
+    Bekliyor = 0,
+    Onaylandi = 1,
+    Reddedildi = 2,
+    Tamamlandi = 3
+}
