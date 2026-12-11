@@ -23,11 +23,6 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Password.RequiredLength = 3;
     options.User.RequireUniqueEmail = true;
 })
-
-builder.Services.AddScoped<IKlinikHizmetService, KlinikHizmetService>();
-builder.Services.AddScoped<IHayvanAsiService, HayvanAsiService>();
-builder.Services.AddScoped<IRandevuService, RandevuService>();
-
 .AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
 
@@ -36,6 +31,10 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+builder.Services.AddScoped<IKlinikHizmetService, KlinikHizmetService>();
+builder.Services.AddScoped<IHayvanAsiService, HayvanAsiService>();
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 
 var app = builder.Build();
 
