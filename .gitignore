@@ -28,6 +28,8 @@ TestResults/
 coverage/
 *.coverage
 *.coveragexml
+*.trx
+*.binlog
 *.log
 
 # OS-generated files
