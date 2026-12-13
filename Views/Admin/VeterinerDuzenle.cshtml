@@ -1,0 +1,33 @@
+@model VeterinerSistemi.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Hekim Düzenle";
+    var hizmetler = ViewBag.Hizmetler as List<VeterinerSistemi.Models.Hizmet> ?? [];
+    var seciliIds = ViewBag.SeciliHizmetIds as List<int> ?? [];
+}
+<h2>Veteriner Hekim Düzenle</h2>
+<form asp-action="VeterinerDuzenle" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="KlinikId" class="form-label">Klinik</label><select asp-for="KlinikId" asp-items="ViewBag.Klinikler" class="form-select"></select></div>
+    <div class="mb-3"><label asp-for="AdSoyad" class="form-label">Ad Soyad</label><input asp-for="AdSoyad" class="form-control" /><span asp-validation-for="AdSoyad" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="UzmanlikAlani" class="form-label">Uzmanlık Alanı</label><input asp-for="UzmanlikAlani" class="form-control" /><span asp-validation-for="UzmanlikAlani" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Ozgecmis" class="form-label">Özgeçmiş</label><textarea asp-for="Ozgecmis" class="form-control"></textarea></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="MusaitlikBaslangic" class="form-label">Müsaitlik Başlangıç</label><input asp-for="MusaitlikBaslangic" type="time" class="form-control" /></div>
+        <div class="col-md-6 mb-3"><label asp-for="MusaitlikBitis" class="form-label">Müsaitlik Bitiş</label><input asp-for="MusaitlikBitis" type="time" class="form-control" /><span asp-validation-for="MusaitlikBitis" class="text-danger"></span></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Verebildiği Hizmetler</label>
+        @foreach (var h in hizmetler)
+        {
+            var isChecked = seciliIds.Contains(h.Id);
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="seciliHizmetIds" value="@h.Id" id="h_@h.Id" checked="@isChecked" />
+                <label class="form-check-label" for="h_@h.Id">@h.Ad (@h.SureDakika dk)</label>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a asp-action="Veterinerler" class="btn btn-secondary">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

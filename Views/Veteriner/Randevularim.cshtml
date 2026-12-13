@@ -1,0 +1,41 @@
+@model IEnumerable<VeterinerSistemi.Models.Randevu>
+@using VeterinerSistemi.Models
+@{ ViewData["Title"] = "Randevularım"; }
+<h2 class="mb-3">Randevu Yönetimi</h2>
+@if (TempData["Basari"] != null) { <div class="alert alert-success">@TempData["Basari"]</div> }
+@if (TempData["Hata"] != null) { <div class="alert alert-danger">@TempData["Hata"]</div> }
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Evcil Hayvan</th>
+            <th>Hizmet</th>
+            <th>Hekim</th>
+            <th>Durum</th>
+            <th>Muayene Notu & İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm") (@r.SureDakika dk)</td>
+            <td>@r.EvcilHayvan?.Ad (@r.EvcilHayvan?.Tur)</td>
+            <td>@r.Hizmet?.Ad</td>
+            <td>@r.Veteriner?.AdSoyad</td>
+            <td><span class="badge bg-secondary">@r.Durum</span></td>
+            <td>
+                <form asp-action="RandevuDurumGuncelle" method="post" class="d-flex flex-column gap-2">
+                    <input type="hidden" name="randevuId" value="@r.Id" />
+                    <input type="text" name="muayeneNotu" value="@r.MuayeneNotu" class="form-control form-control-sm" placeholder="Muayene notu girin..." />
+                    <div class="d-flex gap-1">
+                        <button type="submit" name="yeniDurum" value="@RandevuDurumu.Onaylandi" class="btn btn-sm btn-success">Onayla</button>
+                        <button type="submit" name="yeniDurum" value="@RandevuDurumu.Reddedildi" class="btn btn-sm btn-danger">Reddet</button>
+                        <button type="submit" name="yeniDurum" value="@RandevuDurumu.Tamamlandi" class="btn btn-sm btn-primary">Tamamlandı & Not Kaydet</button>
+                    </div>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
