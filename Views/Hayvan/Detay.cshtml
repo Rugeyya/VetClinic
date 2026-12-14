@@ -1,0 +1,41 @@
+@model VeterinerSistemi.Models.EvcilHayvan
+@{ ViewData["Title"] = $"{Model.Ad} - Aşı Takibi"; }
+<h2>@Model.Ad (@Model.Tur)</h2>
+@if (TempData["Basari"] != null) { <div class="alert alert-success">@TempData["Basari"]</div> }
+@if (TempData["Hata"] != null) { <div class="alert alert-danger">@TempData["Hata"]</div> }
+
+<div class="row mt-3">
+    <div class="col-md-7">
+        <h4>Aşı Kayıtları</h4>
+        <table class="table table-bordered">
+            <thead><tr><th>Aşı Adı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th>Not</th></tr></thead>
+            <tbody>
+            @foreach (var a in Model.AsiKayitlari.OrderByDescending(x => x.YapildigiTarih))
+            {
+                <tr>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                    <td>@(a.SonrakiDozTarihi.HasValue ? a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy") : "-")</td>
+                    <td>@a.Notlar</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <h5>Yeni Aşı Kaydı Ekle</h5>
+                <form asp-action="AsiEkle" method="post">
+                    <input type="hidden" name="evcilHayvanId" value="@Model.Id" />
+                    <div class="mb-2"><label class="form-label">Aşı Adı</label><input type="text" name="asiAdi" class="form-control" required /></div>
+                    <div class="mb-2"><label class="form-label">Yapıldığı Tarih</label><input type="date" name="yapildigiTarih" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required /></div>
+                    <div class="mb-2"><label class="form-label">Bir Sonraki Doz Tarihi</label><input type="date" name="sonrakiDozTarihi" class="form-control" /></div>
+                    <div class="mb-3"><label class="form-label">Not</label><input type="text" name="notlar" class="form-control" /></div>
+                    <button type="submit" class="btn btn-primary w-100">Aşıyı Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-secondary mt-3">Hayvanlarıma Dön</a>

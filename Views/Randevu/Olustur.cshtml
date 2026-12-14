@@ -1,0 +1,12 @@
+@model VeterinerSistemi.Models.Randevu
+@{ ViewData["Title"] = "Randevu Al"; }
+<h2>Yeni Randevu Oluştur</h2>
+<form asp-action="Olustur" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3"><label class="form-label">Evcil Hayvan</label><select name="evcilHayvanId" asp-items="ViewBag.Hayvanlar" class="form-select" required></select></div>
+    <div class="mb-3"><label class="form-label">Hizmet</label><select name="hizmetId" asp-items="ViewBag.Hizmetler" class="form-select" required></select></div>
+    <div class="mb-3"><label class="form-label">Veteriner Hekim</label><select name="veterinerId" asp-items="ViewBag.Veterinerler" class="form-select" required></select></div>
+    <div class="mb-3"><label class="form-label">Randevu Başlangıç Tarih ve Saati</label><input type="datetime-local" name="baslangicZamani" value="@Model.BaslangicZamani.ToString("yyyy-MM-ddTHH:mm")" class="form-control" required /></div>
+    <button type="submit" class="btn btn-primary">Randevu Talebi Gönder</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
