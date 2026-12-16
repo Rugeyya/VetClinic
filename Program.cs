@@ -3,10 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using VeterinerSistemi.Data;
 using VeterinerSistemi.Models;
 using VeterinerSistemi.Services;
+using VeterinerSistemi.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -51,11 +55,14 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+app.MapMcp("/mcp");
 
 await DbInitializer.SeedAsync(app.Services);
 
