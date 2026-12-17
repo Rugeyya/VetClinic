@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -55,6 +56,7 @@ public class HayvanController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Olustur(EvcilHayvan model, IFormFile? fotograf)
     {
+        KiloDegeriniDuzenle(model);
         ModelState.Remove(nameof(EvcilHayvan.SahipId));
         if (!ModelState.IsValid) return View(model);
 
@@ -93,6 +95,7 @@ public class HayvanController : Controller
         if (!AdminMi() && mevcut.SahipId != AktifKullaniciId())
             return Forbid();
 
+        KiloDegeriniDuzenle(model);
         ModelState.Remove(nameof(EvcilHayvan.SahipId));
         if (!ModelState.IsValid) return View(model);
 
@@ -160,6 +163,23 @@ public class HayvanController : Controller
         await _context.SaveChangesAsync();
         TempData["Basari"] = "Aşı kaydı eklendi.";
         return RedirectToAction(nameof(Detay), new { id = evcilHayvanId });
+    }
+
+    private void KiloDegeriniDuzenle(EvcilHayvan model)
+    {
+        var hamKilo = Request.Form[nameof(EvcilHayvan.Kilo)].FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(hamKilo)) return;
+
+        var normalize = hamKilo.Trim().Replace(',', '.');
+        if (decimal.TryParse(normalize, NumberStyles.Any, CultureInfo.InvariantCulture, out var kilo))
+        {
+            model.Kilo = kilo;
+            ModelState.Remove(nameof(EvcilHayvan.Kilo));
+        }
+        else
+        {
+            ModelState.AddModelError(nameof(EvcilHayvan.Kilo), "Geçerli bir kilo değeri girin (örneğin 8,5 veya 8.5).");
+        }
     }
 
     private async Task<string> FotografKaydetAsync(IFormFile dosya)

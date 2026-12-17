@@ -87,5 +87,12 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script>
+    if (window.jQuery && window.jQuery.validator) {
+        window.jQuery.validator.methods.number = function (value, element) {
+            return this.optional(element) || /^-?\d+([.,]\d+)?$/.test(value.trim());
+        };
+    }
+</script>
 </body>
 </html>
