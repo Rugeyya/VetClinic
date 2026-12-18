@@ -1,31 +1,119 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --lacivert-koyu: #0c1d37;
+    --lacivert: #142c52;
+    --lacivert-acik: #eef3fa;
+    --bordo: #7a1c2e;
+    --bordo-koyu: #5d1321;
+    --bordo-acik: #fdf2f4;
+    --zemin: #f5f7fa;
+    --kart-zemin: #ffffff;
+    --metin: #1b2432;
+    --cizgi: #dce3ee;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--zemin);
+    color: var(--metin);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.ust-bar {
+    background: linear-gradient(90deg, var(--lacivert-koyu) 0%, var(--lacivert) 65%, var(--bordo-koyu) 100%);
+    box-shadow: 0 2px 10px rgba(12, 29, 55, 0.14);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.ust-bar .navbar-brand,
+.ust-bar .nav-link,
+.ust-bar .navbar-text {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.ust-bar .nav-link:hover,
+.ust-bar .navbar-brand:hover {
+    color: #ffffff !important;
+}
+
+.btn-lacivert {
+    background-color: var(--lacivert);
+    border-color: var(--lacivert);
+    color: #fff;
+}
+
+.btn-lacivert:hover {
+    background-color: var(--lacivert-koyu);
+    border-color: var(--lacivert-koyu);
+    color: #fff;
+}
+
+.btn-bordo {
+    background-color: var(--bordo);
+    border-color: var(--bordo);
+    color: #fff;
+}
+
+.btn-bordo:hover {
+    background-color: var(--bordo-koyu);
+    border-color: var(--bordo-koyu);
+    color: #fff;
+}
+
+.btn-outline-bordo {
+    border-color: var(--bordo);
+    color: var(--bordo);
+}
+
+.btn-outline-bordo:hover {
+    background-color: var(--bordo);
+    border-color: var(--bordo);
+    color: #fff;
+}
+
+.kahraman-panel {
+    background: linear-gradient(125deg, var(--lacivert-koyu) 0%, var(--lacivert) 58%, var(--bordo) 100%);
+    color: #fff;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 26px rgba(12, 29, 55, 0.16);
+}
+
+.kahraman-panel .text-muted-light {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.klinik-kart {
+    background-color: var(--kart-zemin);
+    border: 1px solid var(--cizgi);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 35, 66, 0.05);
+}
+
+.klinik-kart-vurgu-lacivert {
+    border-top: 4px solid var(--lacivert);
+}
+
+.klinik-kart-vurgu-bordo {
+    border-top: 4px solid var(--bordo);
+}
+
+.sayfa-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--cizgi);
+}
+
+.table thead th {
+    background-color: var(--lacivert-acik);
+    color: var(--lacivert-koyu);
+    border-bottom: 2px solid var(--lacivert);
+    font-weight: 600;
+}
+
+.alt-bilgi {
+    background-color: #fff;
+    border-top: 1px solid var(--cizgi);
+    color: #556275;
 }

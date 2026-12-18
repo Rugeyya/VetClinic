@@ -25,8 +25,8 @@ public static class DbInitializer
             }
         }
 
-        // Ödev gereksinimi: Admin -> ogrencinumarasi@sakarya.edu.tr / Şifre: sau
-        var adminEmail = "b231210000@sakarya.edu.tr"; // Kendi öğrenci numaranla değiştir
+        
+        var adminEmail = "admin@sakarya.edu.tr"; 
         var adminUser = await userManager.FindByEmailAsync(adminEmail);
         if (adminUser == null)
         {
@@ -37,7 +37,7 @@ public static class DbInitializer
                 AdSoyad = "Sistem Yöneticisi",
                 EmailConfirmed = true
             };
-            var result = await userManager.CreateAsync(adminUser, "sau");
+            var result = await userManager.CreateAsync(adminUser, "Blabla123!");
             if (result.Succeeded)
             {
                 await userManager.AddToRoleAsync(adminUser, "Admin");

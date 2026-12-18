@@ -15,6 +15,15 @@ ASP.NET Core MVC (.NET 10 LTS) ile geliştirilen Veteriner Kliniği Randevu ve H
 - **REST API (`Controllers/Api/RaporApiController.cs`, `Dtos/`):** DTO tabanlı LINQ filtreleme ve raporlama uç noktaları.
 - **MCP Sunucusu (`Mcp/VeterinerMcpTools.cs`):** `/mcp` üzerinden hizmet veren okuma ve yazma MCP araçları.
 
+## Demo / Test Hesapları
+Uygulama ilk çalıştırıldığında `DbInitializer.SeedAsync` ile oluşturulan değerlendirme amaçlı seed hesaplarıdır (üretim ortamı bilgisi değildir):
+
+| Rol | E-posta | Parola | Erişim Paneli |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@sakarya.edu.tr` | `Blabla123!` | `/Admin` |
+| **Veteriner** | `vet@sakarya.edu.tr` | `Vet123!` | `/Veteriner/Randevularim` |
+| **Üye** | Kayıt ekranından oluşturulur | Kullanıcı belirler | `/Hayvan`, `/Randevu` |
+
 ## Veritabanı Modeli (ER Diyagramı)
 ![Veritabanı ER Diyagramı](docs/ERdiagram.png)
 

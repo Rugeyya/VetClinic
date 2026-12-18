@@ -1,23 +1,67 @@
 @model VeterinerSistemi.Models.EvcilHayvan
-@{ ViewData["Title"] = "Yeni Evcil Hayvan"; }
-<h2>Yeni Evcil Hayvan Ekle</h2>
-<form asp-action="Olustur" method="post" enctype="multipart/form-data">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" /><span asp-validation-for="Ad" class="text-danger"></span></div>
-    <div class="row">
-        <div class="col-md-6 mb-3"><label asp-for="Tur" class="form-label">Tür</label><input asp-for="Tur" class="form-control" placeholder="Kedi, Köpek..." /><span asp-validation-for="Tur" class="text-danger"></span></div>
-        <div class="col-md-6 mb-3"><label asp-for="Irk" class="form-label">Irk</label><input asp-for="Irk" class="form-control" /></div>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Yeni Evcil Hayvan";
+    var kiloMetin = Model.Kilo > 0
+        ? Model.Kilo.ToString("0.##", CultureInfo.CurrentCulture)
+        : "";
+}
+
+<div class="sayfa-baslik">
+    <div>
+        <h2>Yeni Evcil Hayvan</h2>
+        <p class="text-muted mb-0">Aşı ve randevu takibi için yeni hasta kaydı açın.</p>
     </div>
-    <div class="row">
-        <div class="col-md-6 mb-3"><label asp-for="DogumTarihi" class="form-label">Doğum Tarihi</label><input asp-for="DogumTarihi" type="date" class="form-control" /></div>
-        <div class="col-md-6 mb-3">
-    <label asp-for="Kilo" class="form-label">Kilo (kg)</label>
-    <input asp-for="Kilo" type="text" inputmode="decimal" class="form-control" placeholder="Örn: 8,5 veya 8.5" />
-    <span asp-validation-for="Kilo" class="text-danger"></span>
-    </div>
-    </div>
-    <div class="mb-3"><label class="form-label">Fotoğraf (İsteğe Bağlı)</label><input type="file" name="fotograf" accept="image/*" class="form-control" /></div>
-    <button type="submit" class="btn btn-primary">Kaydet</button>
-    <a asp-action="Index" class="btn btn-secondary">İptal</a>
-</form>
+    <a asp-action="Index" class="btn btn-outline-secondary text-nowrap">Listeye Dön</a>
+</div>
+
+<div class="klinik-kart p-4">
+    <form asp-action="Olustur" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label">Ad</label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Tur" class="form-label">Tür</label>
+                <input asp-for="Tur" class="form-control" placeholder="Kedi, Köpek..." />
+                <span asp-validation-for="Tur" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Irk" class="form-label">Irk</label>
+                <input asp-for="Irk" class="form-control" placeholder="Tekir, Golden..." />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="DogumTarihi" class="form-label">Doğum Tarihi</label>
+                <input asp-for="DogumTarihi" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="Kilo" class="form-label">Kilo (kg)</label>
+                <input id="Kilo" name="Kilo" type="text" inputmode="decimal"
+                       value="@kiloMetin"
+                       data-val="false"
+                       class="form-control" placeholder="Örn: 6,7 veya 8.5" />
+                <span asp-validation-for="Kilo" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Fotoğraf (İsteğe Bağlı)</label>
+            <input type="file" name="fotograf" accept="image/*" class="form-control" />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-lacivert text-nowrap">Kaydet</button>
+            <a asp-action="Index" class="btn btn-outline-secondary text-nowrap">İptal</a>
+        </div>
+    </form>
+</div>
+
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -167,19 +167,29 @@ public class HayvanController : Controller
 
     private void KiloDegeriniDuzenle(EvcilHayvan model)
     {
+        ModelState.Remove(nameof(EvcilHayvan.Kilo));
         var hamKilo = Request.Form[nameof(EvcilHayvan.Kilo)].FirstOrDefault();
-        if (string.IsNullOrWhiteSpace(hamKilo)) return;
+
+        if (string.IsNullOrWhiteSpace(hamKilo))
+        {
+            ModelState.AddModelError(nameof(EvcilHayvan.Kilo), "Kilo alanı zorunludur.");
+            return;
+        }
 
         var normalize = hamKilo.Trim().Replace(',', '.');
-        if (decimal.TryParse(normalize, NumberStyles.Any, CultureInfo.InvariantCulture, out var kilo))
+        if (!decimal.TryParse(normalize, NumberStyles.Number, CultureInfo.InvariantCulture, out var kilo))
         {
-            model.Kilo = kilo;
-            ModelState.Remove(nameof(EvcilHayvan.Kilo));
+            ModelState.AddModelError(nameof(EvcilHayvan.Kilo), "Geçerli bir sayı girin (örneğin 6,7 veya 8.5).");
+            return;
         }
-        else
+
+        if (kilo < 0.05m || kilo > 500m)
         {
-            ModelState.AddModelError(nameof(EvcilHayvan.Kilo), "Geçerli bir kilo değeri girin (örneğin 8,5 veya 8.5).");
+            ModelState.AddModelError(nameof(EvcilHayvan.Kilo), "Kilo 0,05 kg ile 500 kg arasında olmalıdır.");
+            return;
         }
+
+        model.Kilo = kilo;
     }
 
     private async Task<string> FotografKaydetAsync(IFormFile dosya)

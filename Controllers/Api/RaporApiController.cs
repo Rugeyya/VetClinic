@@ -20,7 +20,7 @@ public class RaporApiController : ControllerBase
         _klinikHizmetService = klinikHizmetService;
     }
 
-    // GET: api/RaporApi/veterinerler?uzmanlik=Cerrahi
+
     [HttpGet("veterinerler")]
     public async Task<ActionResult<IEnumerable<VeterinerDto>>> VeterinerleriGetir([FromQuery] string? uzmanlik = null)
     {
@@ -56,7 +56,7 @@ public class RaporApiController : ControllerBase
         return Ok(liste);
     }
 
-    // GET: api/RaporApi/uygun-hekimler?hizmetId=1&tarih=2026-12-20
+    
     [HttpGet("uygun-hekimler")]
     public async Task<ActionResult<IEnumerable<UygunHekimSlotDto>>> UygunHekimleriGetir(
         [FromQuery] int hizmetId,
@@ -84,7 +84,7 @@ public class RaporApiController : ControllerBase
         return Ok(dtoList);
     }
 
-    // GET: api/RaporApi/asi-takvimi?hayvanAdi=Pamuk
+    
     [HttpGet("asi-takvimi")]
     public async Task<ActionResult<AsiTakvimRaporDto>> AsiTakvimiGetir([FromQuery] string hayvanAdi)
     {
@@ -137,7 +137,7 @@ public class RaporApiController : ControllerBase
         });
     }
 
-    // GET: api/RaporApi/hizmet-ciro-raporu
+    
     [HttpGet("hizmet-ciro-raporu")]
     public async Task<ActionResult<IEnumerable<HizmetCiroRaporDto>>> HizmetCiroRaporuGetir()
     {
@@ -158,7 +158,7 @@ public class RaporApiController : ControllerBase
         return Ok(rapor);
     }
 
-    // POST: api/RaporApi/asi-kaydi (201 Created örneği)
+    
     [HttpPost("asi-kaydi")]
     public async Task<ActionResult<AsiKayitOzetDto>> AsiKaydiOlustur([FromBody] AsiKaydiOlusturIstekDto istek)
     {
