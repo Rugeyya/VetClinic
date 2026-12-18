@@ -15,3 +15,24 @@ ASP.NET Core MVC (.NET 10 LTS) ile geliştirilen Veteriner Kliniği Randevu ve H
 - **REST API (`Controllers/Api/RaporApiController.cs`, `Dtos/`):** DTO tabanlı LINQ filtreleme ve raporlama uç noktaları.
 - **MCP Sunucusu (`Mcp/VeterinerMcpTools.cs`):** `/mcp` üzerinden hizmet veren okuma ve yazma MCP araçları.
 
+## Veritabanı Modeli (ER Diyagramı)
+![Veritabanı ER Diyagramı](docs/ERdiagram.png)
+
+## Ekran Görüntüleri
+### Ana Sayfa
+![Ana Sayfa](docs/Home.png)
+
+### Evcil Hayvanlarım
+![Evcil Hayvanlarım](docs/pets.png)
+
+### Randevularım
+![Randevularım](docs/appointments.png)
+
+### Yönetim Paneli
+![Yönetim Paneli](docs/admin.png)
+
+### Hekim Paneli
+![Hekim Paneli](docs/Veteriner.png)
+
+## MCP Araçları ve İstemci Kullanımı
+![MCP Inspector Ekran Görüntüsü](docs/mcp_inspector.png)
