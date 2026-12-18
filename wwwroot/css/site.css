@@ -1,119 +1,257 @@
-:root {
-    --lacivert-koyu: #0c1d37;
-    --lacivert: #142c52;
-    --lacivert-acik: #eef3fa;
-    --bordo: #7a1c2e;
-    --bordo-koyu: #5d1321;
-    --bordo-acik: #fdf2f4;
-    --zemin: #f5f7fa;
-    --kart-zemin: #ffffff;
-    --metin: #1b2432;
-    --cizgi: #dce3ee;
+/* =========================================================
+   Tüm sayfalarda sabit renkli veteriner arka plan deseni
+   ========================================================= */
+html {
+    min-height: 100%;
 }
 
 body {
-    background-color: var(--zemin);
-    color: var(--metin);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #fbf7f4;
+    background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 123, 84, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(122, 28, 54, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(36, 59, 85, 0.11), transparent 42%);
+    background-attachment: fixed;
+    color: #162232;
 }
 
-.ust-bar {
-    background: linear-gradient(90deg, var(--lacivert-koyu) 0%, var(--lacivert) 65%, var(--bordo-koyu) 100%);
-    box-shadow: 0 2px 10px rgba(12, 29, 55, 0.14);
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23132238'%3E%3Ccircle cx='28' cy='30' r='6'/%3E%3Ccircle cx='42' cy='23' r='5'/%3E%3Ccircle cx='54' cy='31' r='5'/%3E%3Cellipse cx='40' cy='43' rx='11' ry='8'/%3E%3C/g%3E%3Cg fill='%237a1c36'%3E%3Ccircle cx='116' cy='102' r='6'/%3E%3Ccircle cx='130' cy='95' r='5'/%3E%3Ccircle cx='142' cy='103' r='5'/%3E%3Cellipse cx='128' cy='115' rx='11' ry='8'/%3E%3C/g%3E%3Cg fill='%23ff7b54'%3E%3Cpath d='M124 34c-5-6-15-5-18 2-2 5 0 11 18 22 18-11 20-17 18-22-3-7-13-8-18-2z'/%3E%3C/g%3E%3Cg fill='%232f9e7e'%3E%3Crect x='33' y='112' width='14' height='4' rx='2'/%3E%3Crect x='38' y='107' width='4' height='14' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
 }
 
-.ust-bar .navbar-brand,
-.ust-bar .nav-link,
-.ust-bar .navbar-text {
-    color: rgba(255, 255, 255, 0.92) !important;
+body > header,
+body > main,
+body > .container,
+body > .container-fluid,
+body > footer {
+    position: relative;
+    z-index: 1;
 }
 
-.ust-bar .nav-link:hover,
-.ust-bar .navbar-brand:hover {
-    color: #ffffff !important;
-}
-
-.btn-lacivert {
-    background-color: var(--lacivert);
-    border-color: var(--lacivert);
-    color: #fff;
-}
-
-.btn-lacivert:hover {
-    background-color: var(--lacivert-koyu);
-    border-color: var(--lacivert-koyu);
-    color: #fff;
-}
-
-.btn-bordo {
-    background-color: var(--bordo);
-    border-color: var(--bordo);
-    color: #fff;
-}
-
-.btn-bordo:hover {
-    background-color: var(--bordo-koyu);
-    border-color: var(--bordo-koyu);
-    color: #fff;
-}
-
-.btn-outline-bordo {
-    border-color: var(--bordo);
-    color: var(--bordo);
-}
-
-.btn-outline-bordo:hover {
-    background-color: var(--bordo);
-    border-color: var(--bordo);
-    color: #fff;
-}
-
-.kahraman-panel {
-    background: linear-gradient(125deg, var(--lacivert-koyu) 0%, var(--lacivert) 58%, var(--bordo) 100%);
-    color: #fff;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 10px 26px rgba(12, 29, 55, 0.16);
-}
-
-.kahraman-panel .text-muted-light {
-    color: rgba(255, 255, 255, 0.82);
-}
-
-.klinik-kart {
-    background-color: var(--kart-zemin);
-    border: 1px solid var(--cizgi);
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(15, 35, 66, 0.05);
-}
-
-.klinik-kart-vurgu-lacivert {
-    border-top: 4px solid var(--lacivert);
-}
-
-.klinik-kart-vurgu-bordo {
-    border-top: 4px solid var(--bordo);
-}
-
-.sayfa-baslik {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--cizgi);
+/* =========================================================
+   Kartlar, tablolar ve okunabilirlik
+   ========================================================= */
+.card,
+.table-responsive {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(2px);
+    border-radius: 16px;
 }
 
 .table thead th {
-    background-color: var(--lacivert-acik);
-    color: var(--lacivert-koyu);
-    border-bottom: 2px solid var(--lacivert);
+    background-color: #132238;
+    color: #ffffff;
+    border-color: #132238;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   Ana Sayfa: Hero, Çerçeveli Pati Alanı ve Hekim Kartları
+   ========================================================= */
+.vet-hero {
+    position: relative;
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: #ffffff;
+    background: linear-gradient(125deg, #132238 0%, #243b55 48%, #7a1c36 100%);
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(19, 34, 56, 0.18);
+}
+
+.vet-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='22' cy='22' r='6'/%3E%3Ccircle cx='35' cy='16' r='5'/%3E%3Ccircle cx='46' cy='24' r='5'/%3E%3Cellipse cx='33' cy='34' rx='10' ry='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.vet-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.vet-badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.85rem;
     font-weight: 600;
 }
 
-.alt-bilgi {
-    background-color: #fff;
-    border-top: 1px solid var(--cizgi);
-    color: #556275;
+.vet-hero-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    margin-top: 0.9rem;
+}
+
+.vet-hero-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+}
+
+.vet-btn-primary {
+    background: #ff7b54;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    border-radius: 12px;
+}
+
+.vet-btn-primary:hover,
+.vet-btn-primary:focus {
+    background: #f2643d;
+    color: #ffffff;
+}
+
+.vet-btn-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    border-radius: 12px;
+}
+
+.vet-btn-ghost:hover,
+.vet-btn-ghost:focus {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.vet-paw-frame {
+    border-radius: 24px;
+    padding: 1.5rem;
+    background: rgba(255, 249, 245, 0.95);
+    border: 3px dashed #e6b8a2;
+    box-shadow: inset 0 0 0 6px #ffffff;
+}
+
+.vet-pill {
+    background: #ffe8df;
+    color: #7a1c36;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+}
+
+.vet-doc-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.25rem;
+    border: 1px solid #eceff4;
+    border-top: 5px solid #132238;
+    height: 100%;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vet-doc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(19, 34, 56, 0.08);
+}
+
+.vet-doc-card.vet-doc-coral {
+    border-top-color: #d94e67;
+}
+
+.vet-doc-top {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.vet-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #ffffff;
+    background: #132238;
+    flex-shrink: 0;
+}
+
+.vet-avatar.coral {
+    background: #7a1c36;
+}
+
+.vet-tag {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #243b55;
+}
+
+.vet-tag.coral {
+    color: #7a1c36;
+}
+
+.vet-meta {
+    font-size: 0.85rem;
+    color: #5c6b7c;
+    font-weight: 500;
+}
+
+.vet-feature-card {
+    border-radius: 18px;
+    padding: 1.2rem;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.vet-feature-card.mint {
+    background: rgba(233, 249, 243, 0.94);
+}
+
+.vet-feature-card.amber {
+    background: rgba(255, 244, 226, 0.94);
+}
+
+.vet-feature-card.berry {
+    background: rgba(252, 235, 240, 0.94);
+}
+
+.vet-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+/* =========================================================
+   Formlar ve Validasyon
+   ========================================================= */
+.form-control:focus,
+.form-select:focus {
+    border-color: #7a1c36;
+    box-shadow: 0 0 0 0.2rem rgba(122, 28, 54, 0.16);
+}
+
+.field-validation-error {
+    font-size: 0.85rem;
+    color: #b42318;
+}
+
+@media (max-width: 767.98px) {
+    .vet-hero {
+        padding: 1.5rem;
+        border-radius: 18px;
+    }
+
+    .vet-paw-frame {
+        padding: 1rem;
+        border-radius: 18px;
+    }
 }

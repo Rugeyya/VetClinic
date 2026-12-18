@@ -20,7 +20,7 @@ Uygulama ilk çalıştırıldığında `DbInitializer.SeedAsync` ile oluşturula
 
 | Rol | E-posta | Parola | Erişim Paneli |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin@sakarya.edu.tr` | `Blabla123!` | `/Admin` |
+| **Admin** | `g231210555@sakarya.edu.tr` | `sau` | `/Admin` |
 | **Veteriner** | `vet@sakarya.edu.tr` | `Vet123!` | `/Veteriner/Randevularim` |
 | **Üye** | Kayıt ekranından oluşturulur | Kullanıcı belirler | `/Hayvan`, `/Randevu` |
 
